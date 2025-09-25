@@ -1,6 +1,5 @@
-﻿using Microsoft.AspNetCore.Authentication;
+﻿using AspNetCore.AuthExplained.Authentication.Core;
 using Microsoft.AspNetCore.Http;
-using AuthenticationTicket = AspNetCore.AuthExplained.Authentication.Core.AuthenticationTicket;
 
 namespace AspNetCore.AuthExplained.Authentication.Cookies;
 

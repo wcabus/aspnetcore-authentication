@@ -14,7 +14,6 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 using AuthenticationFailureException = AspNetCore.AuthExplained.Authentication.Core.AuthenticationFailureException;
-using AuthenticationProperties = AspNetCore.AuthExplained.Authentication.Core.AuthenticationProperties;
 using AuthenticationTicket = AspNetCore.AuthExplained.Authentication.Core.AuthenticationTicket;
 using AuthenticationToken = AspNetCore.AuthExplained.Authentication.Core.AuthenticationToken;
 using Base64UrlTextEncoder = Microsoft.AspNetCore.WebUtilities.Base64UrlTextEncoder;

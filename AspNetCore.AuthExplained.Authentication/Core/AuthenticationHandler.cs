@@ -215,7 +215,7 @@ public abstract class AuthenticationHandler<TOptions> : IAuthenticationHandler w
         var target = ResolveTarget(Options.ForwardAuthenticate);
         if (target != null)
         {
-            return await Context.AuthenticateAsync(target);
+            return AuthenticateResult.FromBase(await Context.AuthenticateAsync(target)) ?? AuthenticateResult.NoResult();
         }
 
         // Calling Authenticate more than once should always return the original value.

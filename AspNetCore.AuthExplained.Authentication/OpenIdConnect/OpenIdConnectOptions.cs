@@ -7,7 +7,6 @@ using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Protocols;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.IdentityModel.Tokens;
-using AuthenticationProperties = AspNetCore.AuthExplained.Authentication.Core.AuthenticationProperties;
 using RemoteAuthenticationOptions = AspNetCore.AuthExplained.Authentication.Core.RemoteAuthenticationOptions;
 
 namespace AspNetCore.AuthExplained.Authentication.OpenIdConnect;

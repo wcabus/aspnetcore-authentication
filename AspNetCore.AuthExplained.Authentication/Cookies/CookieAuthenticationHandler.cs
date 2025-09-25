@@ -7,7 +7,6 @@ using Microsoft.AspNetCore.Http.Features;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using AuthenticateResult = AspNetCore.AuthExplained.Authentication.Core.AuthenticateResult;
-using AuthenticationProperties = AspNetCore.AuthExplained.Authentication.Core.AuthenticationProperties;
 using AuthenticationTicket = AspNetCore.AuthExplained.Authentication.Core.AuthenticationTicket;
 using Events2 = AspNetCore.AuthExplained.Authentication.Core.Events;
 

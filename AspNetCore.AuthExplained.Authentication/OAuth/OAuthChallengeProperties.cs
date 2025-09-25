@@ -1,4 +1,5 @@
 ﻿using AspNetCore.AuthExplained.Authentication.Core;
+using Microsoft.AspNetCore.Authentication;
 
 namespace AspNetCore.AuthExplained.Authentication.OAuth;
 

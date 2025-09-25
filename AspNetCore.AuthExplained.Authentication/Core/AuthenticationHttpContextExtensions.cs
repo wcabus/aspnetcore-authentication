@@ -13,8 +13,8 @@ public static class AuthenticationHttpContextExtensions
     /// </summary>
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <returns>The <see cref="AuthenticateResult"/>.</returns>
-    public static Task<AuthenticateResult> AuthenticateAsync(this HttpContext context) =>
-        context.AuthenticateAsync(scheme: null);
+    public static Task<AuthenticateResult> AuthenticateAsync2(this HttpContext context) =>
+        context.AuthenticateAsync2(scheme: null);
 
     /// <summary>
     /// Authenticate the current request using the specified scheme.
@@ -22,7 +22,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <param name="scheme">The name of the authentication scheme.</param>
     /// <returns>The <see cref="AuthenticateResult"/>.</returns>
-    public static Task<AuthenticateResult> AuthenticateAsync(this HttpContext context, string? scheme) =>
+    public static Task<AuthenticateResult> AuthenticateAsync2(this HttpContext context, string? scheme) =>
         GetAuthenticationService(context).AuthenticateAsync(context, scheme);
 
     /// <summary>
@@ -32,7 +32,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <param name="scheme">The name of the authentication scheme.</param>
     /// <returns>The result.</returns>
-    public static Task ChallengeAsync(this HttpContext context, string? scheme) =>
+    public static Task ChallengeAsync2(this HttpContext context, string? scheme) =>
         context.ChallengeAsync(scheme, properties: null);
 
     /// <summary>
@@ -42,7 +42,7 @@ public static class AuthenticationHttpContextExtensions
     /// </summary>
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <returns>The task.</returns>
-    public static Task ChallengeAsync(this HttpContext context) =>
+    public static Task ChallengeAsync2(this HttpContext context) =>
         context.ChallengeAsync(scheme: null, properties: null);
 
     /// <summary>
@@ -53,7 +53,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <param name="properties">The <see cref="AuthenticationProperties"/> properties.</param>
     /// <returns>The task.</returns>
-    public static Task ChallengeAsync(this HttpContext context, AuthenticationProperties? properties) =>
+    public static Task ChallengeAsync2(this HttpContext context, AuthenticationProperties? properties) =>
         context.ChallengeAsync(scheme: null, properties: properties);
 
     /// <summary>
@@ -64,7 +64,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="scheme">The name of the authentication scheme.</param>
     /// <param name="properties">The <see cref="AuthenticationProperties"/> properties.</param>
     /// <returns>The task.</returns>
-    public static Task ChallengeAsync(this HttpContext context, string? scheme, AuthenticationProperties? properties) =>
+    public static Task ChallengeAsync2(this HttpContext context, string? scheme, AuthenticationProperties? properties) =>
         GetAuthenticationService(context).ChallengeAsync(context, scheme, properties);
 
     /// <summary>
@@ -74,7 +74,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <param name="scheme">The name of the authentication scheme.</param>
     /// <returns>The task.</returns>
-    public static Task ForbidAsync(this HttpContext context, string? scheme) =>
+    public static Task ForbidAsync2(this HttpContext context, string? scheme) =>
         context.ForbidAsync(scheme, properties: null);
 
     /// <summary>
@@ -84,7 +84,7 @@ public static class AuthenticationHttpContextExtensions
     /// </summary>
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <returns>The task.</returns>
-    public static Task ForbidAsync(this HttpContext context) =>
+    public static Task ForbidAsync2(this HttpContext context) =>
         context.ForbidAsync(scheme: null, properties: null);
 
     /// <summary>
@@ -95,7 +95,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <param name="properties">The <see cref="AuthenticationProperties"/> properties.</param>
     /// <returns>The task.</returns>
-    public static Task ForbidAsync(this HttpContext context, AuthenticationProperties? properties) =>
+    public static Task ForbidAsync2(this HttpContext context, AuthenticationProperties? properties) =>
         context.ForbidAsync(scheme: null, properties: properties);
 
     /// <summary>
@@ -106,7 +106,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="scheme">The name of the authentication scheme.</param>
     /// <param name="properties">The <see cref="AuthenticationProperties"/> properties.</param>
     /// <returns>The task.</returns>
-    public static Task ForbidAsync(this HttpContext context, string? scheme, AuthenticationProperties? properties) =>
+    public static Task ForbidAsync2(this HttpContext context, string? scheme, AuthenticationProperties? properties) =>
         GetAuthenticationService(context).ForbidAsync(context, scheme, properties);
 
     /// <summary>
@@ -116,7 +116,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="scheme">The name of the authentication scheme.</param>
     /// <param name="principal">The user.</param>
     /// <returns>The task.</returns>
-    public static Task SignInAsync(this HttpContext context, string? scheme, ClaimsPrincipal principal) =>
+    public static Task SignInAsync2(this HttpContext context, string? scheme, ClaimsPrincipal principal) =>
         context.SignInAsync(scheme, principal, properties: null);
 
     /// <summary>
@@ -126,7 +126,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <param name="principal">The user.</param>
     /// <returns>The task.</returns>
-    public static Task SignInAsync(this HttpContext context, ClaimsPrincipal principal) =>
+    public static Task SignInAsync2(this HttpContext context, ClaimsPrincipal principal) =>
         context.SignInAsync(scheme: null, principal: principal, properties: null);
 
     /// <summary>
@@ -137,7 +137,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="principal">The user.</param>
     /// <param name="properties">The <see cref="AuthenticationProperties"/> properties.</param>
     /// <returns>The task.</returns>
-    public static Task SignInAsync(this HttpContext context, ClaimsPrincipal principal, AuthenticationProperties? properties) =>
+    public static Task SignInAsync2(this HttpContext context, ClaimsPrincipal principal, AuthenticationProperties? properties) =>
         context.SignInAsync(scheme: null, principal: principal, properties: properties);
 
     /// <summary>
@@ -148,7 +148,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="principal">The user.</param>
     /// <param name="properties">The <see cref="AuthenticationProperties"/> properties.</param>
     /// <returns>The task.</returns>
-    public static Task SignInAsync(this HttpContext context, string? scheme, ClaimsPrincipal principal, AuthenticationProperties? properties) =>
+    public static Task SignInAsync2(this HttpContext context, string? scheme, ClaimsPrincipal principal, AuthenticationProperties? properties) =>
         GetAuthenticationService(context).SignInAsync(context, scheme, principal, properties);
 
     /// <summary>
@@ -157,7 +157,7 @@ public static class AuthenticationHttpContextExtensions
     /// </summary>
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <returns>The task.</returns>
-    public static Task SignOutAsync(this HttpContext context) => context.SignOutAsync(scheme: null, properties: null);
+    public static Task SignOutAsync2(this HttpContext context) => context.SignOutAsync(scheme: null, properties: null);
 
     /// <summary>
     /// Sign out a principal for the default authentication scheme.
@@ -166,7 +166,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <param name="properties">The <see cref="AuthenticationProperties"/> properties.</param>
     /// <returns>The task.</returns>
-    public static Task SignOutAsync(this HttpContext context, AuthenticationProperties? properties) => context.SignOutAsync(scheme: null, properties: properties);
+    public static Task SignOutAsync2(this HttpContext context, AuthenticationProperties? properties) => context.SignOutAsync(scheme: null, properties: properties);
 
     /// <summary>
     /// Sign out a principal for the specified scheme.
@@ -174,7 +174,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <param name="scheme">The name of the authentication scheme.</param>
     /// <returns>The task.</returns>
-    public static Task SignOutAsync(this HttpContext context, string? scheme) => context.SignOutAsync(scheme, properties: null);
+    public static Task SignOutAsync2(this HttpContext context, string? scheme) => context.SignOutAsync(scheme, properties: null);
 
     /// <summary>
     /// Sign out a principal for the specified scheme.
@@ -183,7 +183,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="scheme">The name of the authentication scheme.</param>
     /// <param name="properties">The <see cref="AuthenticationProperties"/> properties.</param>
     /// <returns>The task.</returns>
-    public static Task SignOutAsync(this HttpContext context, string? scheme, AuthenticationProperties? properties) =>
+    public static Task SignOutAsync2(this HttpContext context, string? scheme, AuthenticationProperties? properties) =>
         GetAuthenticationService(context).SignOutAsync(context, scheme, properties);
 
     /// <summary>
@@ -193,7 +193,7 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="scheme">The name of the authentication scheme.</param>
     /// <param name="tokenName">The name of the token.</param>
     /// <returns>The value of the token if present.</returns>
-    public static Task<string?> GetTokenAsync(this HttpContext context, string? scheme, string tokenName) =>
+    public static Task<string?> GetTokenAsync2(this HttpContext context, string? scheme, string tokenName) =>
         GetAuthenticationService(context).GetTokenAsync(context, scheme, tokenName);
 
     /// <summary>
@@ -203,11 +203,11 @@ public static class AuthenticationHttpContextExtensions
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <param name="tokenName">The name of the token.</param>
     /// <returns>The value of the token if present.</returns>
-    public static Task<string?> GetTokenAsync(this HttpContext context, string tokenName) =>
+    public static Task<string?> GetTokenAsync2(this HttpContext context, string tokenName) =>
         GetAuthenticationService(context).GetTokenAsync(context, tokenName);
 
     // This project doesn't reference AuthenticationServiceCollectionExtensions.AddAuthentication so we use a string.
-    private static IAuthenticationService GetAuthenticationService(HttpContext context) =>
-        context.RequestServices.GetService<IAuthenticationService>() ??
+    private static IAuthenticationService2 GetAuthenticationService(HttpContext context) =>
+        context.RequestServices.GetService<IAuthenticationService2>() ??
             throw new InvalidOperationException("Authentication has not been configured. Ensure 'services.AddAuthentication()' has been called in ConfigureServices.");
 }

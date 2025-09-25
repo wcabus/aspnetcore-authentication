@@ -1,4 +1,5 @@
 ﻿using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
 
 namespace AspNetCore.AuthExplained.Authentication.Core;
@@ -6,7 +7,7 @@ namespace AspNetCore.AuthExplained.Authentication.Core;
 /// <summary>
 /// Used to provide authentication.
 /// </summary>
-public interface IAuthenticationService
+public interface IAuthenticationService2
 {
     /// <summary>
     /// Authenticate for the specified authentication scheme.

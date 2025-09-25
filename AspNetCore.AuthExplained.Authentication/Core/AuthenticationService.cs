@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
+using AuthResult = Microsoft.AspNetCore.Authentication.AuthenticateResult;
 
 namespace AspNetCore.AuthExplained.Authentication.Core;
 
@@ -57,7 +58,7 @@ public class AuthenticationService : IAuthenticationService
     /// <param name="context">The <see cref="HttpContext"/>.</param>
     /// <param name="scheme">The name of the authentication scheme.</param>
     /// <returns>The result.</returns>
-    public virtual async Task<AuthenticateResult> AuthenticateAsync(HttpContext context, string? scheme)
+    public virtual async Task<AuthResult> AuthenticateAsync(HttpContext context, string? scheme)
     {
         if (scheme == null)
         {
@@ -72,7 +73,7 @@ public class AuthenticationService : IAuthenticationService
         var handler = await Handlers.GetHandlerAsync(context, scheme) ?? throw await CreateMissingHandlerException(scheme);
 
         // Handlers should not return null, but we'll be tolerant of null values for legacy reasons.
-        var result = (await handler.AuthenticateAsync()) ?? AuthenticateResult.NoResult();
+        var result = AuthenticateResult.FromBase(await handler.AuthenticateAsync()) ?? AuthenticateResult.NoResult();
 
         if (result.Succeeded)
         {

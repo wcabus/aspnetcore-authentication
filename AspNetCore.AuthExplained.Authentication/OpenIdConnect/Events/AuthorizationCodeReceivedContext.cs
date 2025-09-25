@@ -1,8 +1,8 @@
 ﻿using System.IdentityModel.Tokens.Jwt;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
-using AuthenticationProperties = AspNetCore.AuthExplained.Authentication.Core.AuthenticationProperties;
+using Microsoft.AspNetCore.Authentication;
+using AuthenticationScheme = AspNetCore.AuthExplained.Authentication.Core.AuthenticationScheme;
 
 namespace AspNetCore.AuthExplained.Authentication.OpenIdConnect.Events;
 

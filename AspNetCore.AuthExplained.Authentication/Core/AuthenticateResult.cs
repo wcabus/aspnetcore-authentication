@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
 
 namespace AspNetCore.AuthExplained.Authentication.Core;
 
@@ -35,7 +36,7 @@ public class AuthenticateResult : Microsoft.AspNetCore.Authentication.Authentica
             _ticket = value;
             base.Ticket = value is null ? null : new Microsoft.AspNetCore.Authentication.AuthenticationTicket(
                 value.Principal,
-                (Microsoft.AspNetCore.Authentication.AuthenticationProperties?)value.Properties, 
+                value.Properties, 
                 value.AuthenticationScheme);
         }
     }
@@ -119,7 +120,7 @@ public class AuthenticateResult : Microsoft.AspNetCore.Authentication.Authentica
                 ? null
                 : new AuthenticationTicket(
                     result.Ticket.Principal,
-                    new AuthenticationProperties(result.Ticket.Properties.Items, result.Ticket.Properties.Parameters),
+                    result.Ticket.Properties,
                     result.Ticket.AuthenticationScheme);
             return Success(ticket!);
         }

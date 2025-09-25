@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Http;
 
 namespace AspNetCore.AuthExplained.Authentication.Core;
 
@@ -117,7 +118,7 @@ public static class AuthenticationTokenExtensions
     /// <param name="context">The <see cref="HttpContext"/> context.</param>
     /// <param name="tokenName">The name of the token.</param>
     /// <returns>The value of the token if present.</returns>
-    public static Task<string?> GetTokenAsync(this IAuthenticationService auth, HttpContext context, string tokenName)
+    public static Task<string?> GetTokenAsync(this IAuthenticationService2 auth, HttpContext context, string tokenName)
         => auth.GetTokenAsync(context, scheme: null, tokenName: tokenName);
 
     /// <summary>
@@ -128,7 +129,7 @@ public static class AuthenticationTokenExtensions
     /// <param name="scheme">The name of the authentication scheme.</param>
     /// <param name="tokenName">The name of the token.</param>
     /// <returns>The value of the token if present.</returns>
-    public static async Task<string?> GetTokenAsync(this IAuthenticationService auth, HttpContext context, string? scheme, string tokenName)
+    public static async Task<string?> GetTokenAsync(this IAuthenticationService2 auth, HttpContext context, string? scheme, string tokenName)
     {
         ArgumentNullException.ThrowIfNull(auth);
         ArgumentNullException.ThrowIfNull(tokenName);

@@ -1,4 +1,6 @@
-﻿namespace AspNetCore.AuthExplained.Authentication.Core;
+﻿using Microsoft.AspNetCore.Authentication;
+
+namespace AspNetCore.AuthExplained.Authentication.Core;
 
 /// <summary>
 /// Contains the result of an Authenticate call

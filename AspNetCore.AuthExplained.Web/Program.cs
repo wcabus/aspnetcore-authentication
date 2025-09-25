@@ -1,12 +1,11 @@
 using AspNetCore.AuthExplained.Authentication;
-using AspNetCore.AuthExplained.Authentication.Cookies;
 using AspNetCore.AuthExplained.Authentication.Core;
+using AspNetCore.AuthExplained.Authentication.Cookies;
+using AspNetCore.AuthExplained.Authentication.OpenIdConnect;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
-
 builder.Services.AddMyAuthentication(options =>
     {
         options.DefaultScheme = "use-cookies";
@@ -34,6 +33,8 @@ builder.Services.AddMyAuthentication(options =>
         options.GetClaimsFromUserInfoEndpoint = true;
         options.MapInboundClaims = false;
     });
+
+builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 

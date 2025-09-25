@@ -3,7 +3,7 @@ using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
-using AuthenticationProperties = AspNetCore.AuthExplained.Authentication.Core.AuthenticationProperties;
+using AuthenticationScheme = AspNetCore.AuthExplained.Authentication.Core.AuthenticationScheme;
 
 namespace AspNetCore.AuthExplained.Authentication.OAuth.Events;
 
@@ -16,7 +16,7 @@ public class OAuthCreatingTicketContext : Core.Events.ResultContext<OAuthOptions
     /// Initializes a new <see cref="OAuthCreatingTicketContext"/>.
     /// </summary>
     /// <param name="principal">The <see cref="ClaimsPrincipal"/>.</param>
-    /// <param name="properties">The <see cref="Core.AuthenticationProperties"/>.</param>
+    /// <param name="properties">The <see cref="AuthenticationProperties"/>.</param>
     /// <param name="context">The HTTP environment.</param>
     /// <param name="scheme">The authentication scheme.</param>
     /// <param name="options">The options used by the authentication middleware.</param>

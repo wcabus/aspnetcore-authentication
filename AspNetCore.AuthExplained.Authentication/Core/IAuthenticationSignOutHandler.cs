@@ -1,4 +1,6 @@
-﻿namespace AspNetCore.AuthExplained.Authentication.Core;
+﻿using Microsoft.AspNetCore.Authentication;
+
+namespace AspNetCore.AuthExplained.Authentication.Core;
 
 /// <summary>
 /// Used to determine if a handler supports SignOut.

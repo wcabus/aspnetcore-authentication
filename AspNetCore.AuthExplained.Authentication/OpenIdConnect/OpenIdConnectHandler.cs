@@ -18,8 +18,6 @@ using AspNetCore.AuthExplained.Authentication.Core;
 using AspNetCore.AuthExplained.Authentication.OAuth;
 using AspNetCore.AuthExplained.Authentication.OpenIdConnect.Events;
 using Microsoft.AspNetCore.Authentication;
-using AuthenticationHttpContextExtensions = AspNetCore.AuthExplained.Authentication.Core.AuthenticationHttpContextExtensions;
-using AuthenticationProperties = AspNetCore.AuthExplained.Authentication.Core.AuthenticationProperties;
 using AuthenticationTicket = AspNetCore.AuthExplained.Authentication.Core.AuthenticationTicket;
 using AuthenticationToken = AspNetCore.AuthExplained.Authentication.Core.AuthenticationToken;
 using Base64UrlTextEncoder = Microsoft.AspNetCore.WebUtilities.Base64UrlTextEncoder;
@@ -163,7 +161,7 @@ public class OpenIdConnectHandler : Core.RemoteAuthenticationHandler<OpenIdConne
         // If the identifier cannot be found, bypass the session identifier checks: this may indicate that the
         // authentication cookie was already cleared, that the session identifier was lost because of a lossy
         // external/application cookie conversion or that the identity provider doesn't support sessions.
-        var principal = (await AuthenticationHttpContextExtensions.AuthenticateAsync(Context, Options.SignOutScheme))?.Principal;
+        var principal = (await Context.AuthenticateAsync(Options.SignOutScheme))?.Principal;
 
         var sid = principal?.FindFirst(JwtRegisteredClaimNames.Sid)?.Value;
         if (!string.IsNullOrEmpty(sid))
@@ -202,7 +200,7 @@ public class OpenIdConnectHandler : Core.RemoteAuthenticationHandler<OpenIdConne
         Logger.RemoteSignOut();
 
         // We've received a remote sign-out request
-        await AuthenticationHttpContextExtensions.SignOutAsync(Context, Options.SignOutScheme);
+        await Context.SignOutAsync(Options.SignOutScheme);
         return true;
     }
 
@@ -249,7 +247,7 @@ public class OpenIdConnectHandler : Core.RemoteAuthenticationHandler<OpenIdConne
         Logger.PostSignOutRedirect(properties.RedirectUri);
 
         // Attach the identity token to the logout request when possible.
-        message.IdTokenHint = await AuthenticationHttpContextExtensions.GetTokenAsync(Context, Options.SignOutScheme, OpenIdConnectParameterNames.IdToken);
+        message.IdTokenHint = await Context.GetTokenAsync(Options.SignOutScheme, OpenIdConnectParameterNames.IdToken);
 
         var redirectContext = new RedirectContext(Context, Scheme, Options, properties)
         {

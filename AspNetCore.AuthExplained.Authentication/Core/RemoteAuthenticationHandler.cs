@@ -199,7 +199,7 @@ public abstract class RemoteAuthenticationHandler<TOptions> : AuthenticationHand
         {
             if (result.Failure != null)
             {
-                return result;
+                return AuthenticateResult.FromBase(result) ?? AuthenticateResult.NoResult();
             }
 
             // The SignInScheme may be shared with multiple providers, make sure this provider issued the identity.

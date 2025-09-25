@@ -1,7 +1,7 @@
 ﻿using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
-using AuthenticationProperties = AspNetCore.AuthExplained.Authentication.Core.AuthenticationProperties;
+using AuthenticationScheme = AspNetCore.AuthExplained.Authentication.Core.AuthenticationScheme;
 
 namespace AspNetCore.AuthExplained.Authentication.Cookies;
 

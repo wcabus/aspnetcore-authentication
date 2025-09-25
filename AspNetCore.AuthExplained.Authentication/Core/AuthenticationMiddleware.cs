@@ -64,7 +64,7 @@ public class AuthenticationMiddleware
             }
             if (result?.Succeeded ?? false)
             {
-                var authFeatures = new AuthenticationFeatures(result);
+                var authFeatures = new AuthenticationFeatures(AuthenticateResult.FromBase(result) ?? AuthenticateResult.NoResult());
                 context.Features.Set<IHttpAuthenticationFeature>(authFeatures);
                 context.Features.Set<IAuthenticateResultFeature>(authFeatures);
             }

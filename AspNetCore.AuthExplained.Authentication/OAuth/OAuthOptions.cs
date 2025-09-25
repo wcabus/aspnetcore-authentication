@@ -1,7 +1,6 @@
 ﻿using AspNetCore.AuthExplained.Authentication.OAuth.Events;
 using System.Globalization;
 using Microsoft.AspNetCore.Authentication;
-using AuthenticationProperties = AspNetCore.AuthExplained.Authentication.Core.AuthenticationProperties;
 using RemoteAuthenticationOptions = AspNetCore.AuthExplained.Authentication.Core.RemoteAuthenticationOptions;
 
 namespace AspNetCore.AuthExplained.Authentication.OAuth;
