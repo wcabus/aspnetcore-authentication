@@ -1,4 +1,5 @@
 ﻿using AspNetCore.AuthExplained.Authentication.OAuth;
+using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 
 namespace AspNetCore.AuthExplained.Authentication.OpenIdConnect;
 
