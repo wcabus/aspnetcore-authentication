@@ -38,12 +38,24 @@ public class HomeController : Controller
     {
         var props = new AuthenticationProperties
         {
-            RedirectUri = "/"
+            RedirectUri = "/Home/Secure"
         };
         
         return Challenge(props);
     }
     
+    [AllowAnonymous]
+    public IActionResult LoginWithEntraID()
+    {
+        var props = new AuthenticationProperties
+        {
+            RedirectUri = "/Home/Secure"
+        };
+        
+        return Challenge(props, AuthenticationSchemes.EntraID);
+    }
+    
+    [Authorize]
     public IActionResult Logout()
     {
         var props = new AuthenticationProperties
@@ -51,8 +63,55 @@ public class HomeController : Controller
             RedirectUri = "/"
         };
         
-        return SignOut(props, "use-cookies", "use-oidc");
+        // This is how you typically sign out of both the local cookie and the OIDC provider (if you only have a single one)
+        return SignOut(props, AuthenticationSchemes.Cookies, AuthenticationSchemes.IdentityServer);
     }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    // [Authorize]
+    // public async Task<IActionResult> DynamicLogout()
+    // {
+    //     var props = new AuthenticationProperties
+    //     {
+    //         RedirectUri = "/"
+    //     };
+    //     
+    //     // Find out which external scheme was used when the user signed in
+    //     var authResult = await HttpContext.AuthenticateAsync();
+    //     var schemeUsed = authResult.Properties?.GetString(".AuthScheme");
+    //     
+    //     return string.IsNullOrEmpty(schemeUsed)
+    //         ? SignOut(props, AuthenticationSchemes.Cookies)
+    //         : SignOut(props, AuthenticationSchemes.Cookies, schemeUsed);
+    // }
     
     [AllowAnonymous]
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

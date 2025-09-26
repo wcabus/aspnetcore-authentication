@@ -2,20 +2,21 @@ using AspNetCore.AuthExplained.Authentication;
 using AspNetCore.AuthExplained.Authentication.Core;
 using AspNetCore.AuthExplained.Authentication.Cookies;
 using AspNetCore.AuthExplained.Authentication.OpenIdConnect;
+using AspNetCore.AuthExplained.Web;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddMyAuthentication(options =>
     {
-        options.DefaultScheme = "use-cookies";
-        options.DefaultChallengeScheme = "use-oidc";
+        options.DefaultScheme = AuthenticationSchemes.Cookies;
+        options.DefaultChallengeScheme = AuthenticationSchemes.IdentityServer;
     })
-    .AddCookie("use-cookies", options =>
+    .AddCookie(AuthenticationSchemes.Cookies, options =>
     {
         options.Cookie.Name = "auth.explained";
     })
-    .AddOpenIdConnect("use-oidc", options =>
+    .AddOpenIdConnect(AuthenticationSchemes.IdentityServer, options =>
     {
         options.Authority = "https://demo.duendesoftware.com/";
         
@@ -32,6 +33,35 @@ builder.Services.AddMyAuthentication(options =>
         options.SaveTokens = true;
         options.GetClaimsFromUserInfoEndpoint = true;
         options.MapInboundClaims = false;
+        
+        options.TokenValidationParameters.NameClaimType = "name";
+        options.TokenValidationParameters.RoleClaimType = "role";
+    })
+    .AddOpenIdConnect(AuthenticationSchemes.EntraID, options =>
+    {
+        var configSection = builder.Configuration.GetSection("EntraID");
+
+        options.Authority = $"https://login.microsoftonline.com/{configSection.GetValue<string>("TenantId")}/v2.0";
+        options.ClientId = configSection.GetValue<string>("ClientId"); 
+        options.ClientSecret = configSection.GetValue<string>("ClientSecret");
+        
+        options.ResponseType = "code";
+        
+        options.Scope.Add("openid");
+        options.Scope.Add("profile");
+        options.Scope.Add("email");
+        options.Scope.Add("offline_access");
+        
+        options.SaveTokens = true;
+        options.GetClaimsFromUserInfoEndpoint = true;
+        options.MapInboundClaims = false;
+        
+        options.TokenValidationParameters.NameClaimType = "name";
+        options.TokenValidationParameters.RoleClaimType = "role";
+        
+        options.CallbackPath = "/signin-entra-id";
+        options.SignedOutCallbackPath = "/signout-callback-entra-id";
+        options.RemoteSignOutPath = "/signout-entra-id";
     });
 
 builder.Services.AddControllersWithViews();
