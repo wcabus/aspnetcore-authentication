@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Secure Page";
+}
+
+<div>
+    <h2>This is a secure page</h2>
+    <p>You must be authenticated to view this content.</p>
+    <p>Your username is: @User.Identity!.Name</p>
+    <h3>Claims</h3>
+    <ul>
+        @foreach (var claim in User.Claims)
+        {
+            <li>@claim.Type: @claim.Value</li>
+        }
+    </ul>
+</div>

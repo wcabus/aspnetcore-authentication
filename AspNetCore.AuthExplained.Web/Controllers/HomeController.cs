@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Authorization;
 
 namespace AspNetCore.AuthExplained.Web.Controllers;
 
-[Authorize]
 public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
@@ -18,6 +17,12 @@ public class HomeController : Controller
 
     [AllowAnonymous]
     public IActionResult Index()
+    {
+        return View();
+    }
+    
+    [Authorize]
+    public IActionResult Secure()
     {
         return View();
     }
