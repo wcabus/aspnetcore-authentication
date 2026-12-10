@@ -8,13 +8,6 @@ namespace AspNetCore.AuthExplained.Web.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly ILogger<HomeController> _logger;
-
-    public HomeController(ILogger<HomeController> logger)
-    {
-        _logger = logger;
-    }
-
     [AllowAnonymous]
     public IActionResult Index()
     {
@@ -96,22 +89,22 @@ public class HomeController : Controller
     
     
     
-    // [Authorize]
-    // public async Task<IActionResult> DynamicLogout()
-    // {
-    //     var props = new AuthenticationProperties
-    //     {
-    //         RedirectUri = "/"
-    //     };
-    //     
-    //     // Find out which external scheme was used when the user signed in
-    //     var authResult = await HttpContext.AuthenticateAsync();
-    //     var schemeUsed = authResult.Properties?.GetString(".AuthScheme");
-    //     
-    //     return string.IsNullOrEmpty(schemeUsed)
-    //         ? SignOut(props, AuthenticationSchemes.Cookies)
-    //         : SignOut(props, AuthenticationSchemes.Cookies, schemeUsed);
-    // }
+     [Authorize]
+     public async Task<IActionResult> DynamicLogout()
+     {
+         var props = new AuthenticationProperties
+         {
+             RedirectUri = "/"
+         };
+         
+         // Find out which external scheme was used when the user signed in
+         var authResult = await HttpContext.AuthenticateAsync();
+         var schemeUsed = authResult.Properties?.GetString(".AuthScheme");
+         
+         return string.IsNullOrEmpty(schemeUsed)
+             ? SignOut(props, AuthenticationSchemes.Cookies)
+             : SignOut(props, AuthenticationSchemes.Cookies, schemeUsed);
+     }
     
     [AllowAnonymous]
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
