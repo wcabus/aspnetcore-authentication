@@ -1,0 +1,8 @@
+@{
+    ViewData["Title"] = "Access denied";
+}
+
+<h2>Access denied</h2>
+<p>You are signed in as <strong>@User.Identity?.Name</strong>, but you are not allowed to see
+    <code>@ViewData["ReturnUrl"]</code>.</p>
+<p class="text-muted">This is the cookie handler's <strong>Forbid</strong>: authenticated, but not authorized.</p>

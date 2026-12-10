@@ -6,15 +6,27 @@ using AspNetCore.AuthExplained.Web;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Demo mode: "Cookie" or "Oidc".
+var demoMode = builder.Configuration.GetValue("DemoMode", DemoModes.Oidc);
+
 // Add services to the container.
 builder.Services.AddMyAuthentication(options =>
     {
         options.DefaultScheme = AuthenticationSchemes.Cookies;
-        options.DefaultChallengeScheme = AuthenticationSchemes.IdentityServer;
+
+        if (demoMode == DemoModes.Oidc)
+        {
+            // The ONLY difference between demo 1 and demo 2: who handles the Challenge?
+            options.DefaultChallengeScheme = AuthenticationSchemes.IdentityServer;
+        }
     })
     .AddCookie(AuthenticationSchemes.Cookies, options =>
     {
         options.Cookie.Name = "auth.explained";
+
+        // Used when the cookie handler itself handles Challenge / Forbid. Not used when OpenID Connect comes into play.
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/AccessDenied";
     })
     .AddOpenIdConnect(AuthenticationSchemes.IdentityServer, options =>
     {
@@ -79,10 +91,10 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.MapStaticAssets();
+
 app.UseMyAuthentication();
 app.UseAuthorization();
-
-app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",

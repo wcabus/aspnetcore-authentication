@@ -59,52 +59,31 @@ public class HomeController : Controller
         // This is how you typically sign out of both the local cookie and the OIDC provider (if you only have a single one)
         return SignOut(props, AuthenticationSchemes.Cookies, AuthenticationSchemes.IdentityServer);
     }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-     [Authorize]
-     public async Task<IActionResult> DynamicLogout()
-     {
-         var props = new AuthenticationProperties
-         {
-             RedirectUri = "/"
-         };
-         
-         // Find out which external scheme was used when the user signed in
-         var authResult = await HttpContext.AuthenticateAsync();
-         var schemeUsed = authResult.Properties?.GetString(".AuthScheme");
-         
-         return string.IsNullOrEmpty(schemeUsed)
-             ? SignOut(props, AuthenticationSchemes.Cookies)
-             : SignOut(props, AuthenticationSchemes.Cookies, schemeUsed);
-     }
+
+    [Authorize]
+    public async Task<IActionResult> DynamicLogout()
+    {
+        var props = new AuthenticationProperties
+        {
+            RedirectUri = "/"
+        };
+
+        // Find out which external scheme was used when the user signed in
+        var authResult = await HttpContext.AuthenticateAsync();
+        var schemeUsed = authResult.Properties?.GetString(".AuthScheme");
+
+        return string.IsNullOrEmpty(schemeUsed)
+            ? SignOut(props, AuthenticationSchemes.Cookies)
+            : SignOut(props, AuthenticationSchemes.Cookies, schemeUsed);
+    }
+
+    // Authenticated is not enough: requires the "admin" role => Forbid when missing
+    [Authorize(Roles = "admin")]
+    public IActionResult Admin()
+    {
+        return View();
+    }
+
     
     [AllowAnonymous]
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

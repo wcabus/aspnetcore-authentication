@@ -1,4 +1,9 @@
 ﻿<!DOCTYPE html>
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    var demoMode = Configuration.GetValue("DemoMode", DemoModes.Oidc);
+    var isCookieMode = demoMode == DemoModes.Cookie;
+}
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -26,22 +31,36 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Secure">Secure</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Admin">Admin</a>
+                        </li>
                         @if (User.Identity?.IsAuthenticated != true)
                         {
                             <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Login">Login</a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="LoginWithEntraID">Login with Entra ID</a>
-                            </li>
+                            @if (!isCookieMode)
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="LoginWithEntraID">Login with Entra ID</a>
+                                </li>
+                            }
                         }
                         else
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Logout">Logout</a>
+                                @if (isCookieMode)
+                                {
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Logout">Logout</a>
+                                }
+                                else
+                                {
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Logout">Logout</a>
+                                }
                             </li>
                         }
                     </ul>
+                    <span class="navbar-text small">Demo mode: <strong>@demoMode</strong></span>
                 </div>
             </div>
         </nav>

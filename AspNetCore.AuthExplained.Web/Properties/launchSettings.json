@@ -7,7 +7,28 @@
       "launchBrowser": true,
       "applicationUrl": "https://authexplained.dev.localhost:5000",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DemoMode": "Oidc"
+      }
+    },
+    "demo1-cookie": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "applicationUrl": "https://authexplained.dev.localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DemoMode": "Cookie"
+      }
+    },
+    "demo2-oidc": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "applicationUrl": "https://authexplained.dev.localhost:5000",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DemoMode": "Oidc"
       }
     }
   }
