@@ -16,7 +16,6 @@ builder.Services.AddMyAuthentication(options =>
 
         if (demoMode == DemoModes.Oidc)
         {
-            // The ONLY difference between demo 1 and demo 2: who handles the Challenge?
             options.DefaultChallengeScheme = AuthenticationSchemes.IdentityServer;
         }
     })
